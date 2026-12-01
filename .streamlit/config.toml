@@ -1,9 +1,0 @@
-[server]
-headless = true
-enableXsrfProtection = false
-enableCORS = false
-maxUploadSize = 50
-
-[theme]
-base = "light"
-primaryColor = "#1D4ED8"
