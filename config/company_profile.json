@@ -1,0 +1,86 @@
+{
+  "company_name": "Sahyadri Infraprojects Ltd",
+  "fictional": true,
+  "turnover_by_fy_cr": {
+    "FY2020-21": 104,
+    "FY2021-22": 118,
+    "FY2022-23": 136,
+    "FY2023-24": 152,
+    "FY2024-25": 171
+  },
+  "net_worth_cr": 95,
+  "max_annual_works_value_cr": 171,
+  "ongoing_commitments_cr": 260,
+  "completed_works": [
+    {
+      "name": "Western Ring Road Package A",
+      "client": "State PWD",
+      "category": "road",
+      "value_cr": 95,
+      "completion_year": 2025
+    },
+    {
+      "name": "River Bridge Rehabilitation",
+      "client": "State Bridge Corporation",
+      "category": "bridge",
+      "value_cr": 72,
+      "completion_year": 2024
+    },
+    {
+      "name": "District Hospital Block",
+      "client": "State Health Infra Agency",
+      "category": "building",
+      "value_cr": 64,
+      "completion_year": 2024
+    },
+    {
+      "name": "Rural Water Network Phase II",
+      "client": "Jal Nigam",
+      "category": "water_supply",
+      "value_cr": 58,
+      "completion_year": 2023
+    },
+    {
+      "name": "Highway Widening Lot 3",
+      "client": "Fictional NHAI reference",
+      "category": "road",
+      "value_cr": 88,
+      "completion_year": 2023
+    },
+    {
+      "name": "Urban Flyover Package",
+      "client": "Municipal Corporation",
+      "category": "bridge",
+      "value_cr": 49,
+      "completion_year": 2022
+    },
+    {
+      "name": "Engineering College Campus",
+      "client": "State Education Dept",
+      "category": "building",
+      "value_cr": 42,
+      "completion_year": 2021
+    },
+    {
+      "name": "Regional Water Treatment Plant",
+      "client": "Water Board",
+      "category": "water_supply",
+      "value_cr": 37,
+      "completion_year": 2021
+    },
+    {
+      "name": "Village Road Connectivity",
+      "client": "Rural Works Dept",
+      "category": "road",
+      "value_cr": 26,
+      "completion_year": 2020
+    },
+    {
+      "name": "Minor Bridge Construction",
+      "client": "District Authority",
+      "category": "bridge",
+      "value_cr": 12,
+      "completion_year": 2019
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "fictional_policy": true,
+  "thresholds": {
+    "ld_cap_pct_amber_gt": 5,
+    "ld_cap_pct_red_gt": 10,
+    "payment_days_amber_gt": 30,
+    "payment_days_red_gt": 60,
+    "performance_security_amber_gt": 5,
+    "performance_security_red_gt": 10,
+    "retention_amber_gt": 5,
+    "long_completion_months": 18
+  },
+  "rules": [
+    "LD cap >5% AMBER; >10% RED; not found AMBER.",
+    "Price variation absent: RED if completion >18 months else AMBER.",
+    "Payment terms >30 days AMBER; >60 days RED.",
+    "Performance security >5% AMBER; >10% RED.",
+    "No mobilisation advance AMBER; retention >5% AMBER; no arbitration AMBER."
+  ]
+}
