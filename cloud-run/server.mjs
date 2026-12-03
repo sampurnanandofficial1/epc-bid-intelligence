@@ -1,5 +1,4 @@
-'use strict';
-const http = require('node:http');
+import http from 'node:http';
 
 const PORT = Number(process.env.PORT || 8080);
 const API_KEY = process.env.GEMINI_API_KEY;
