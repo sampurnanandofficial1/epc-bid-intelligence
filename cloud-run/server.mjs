@@ -34,6 +34,25 @@ function rateLimited(ip) {
   return false;
 }
 
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function requestGemini(payload) {
+  const retryable = new Set([500, 502, 503, 504]);
+  let response;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    response = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(90_000)
+    });
+    if (!retryable.has(response.status) || attempt === 2) return response;
+    // Retry transient upstream failures with exponential backoff and jitter.
+    await sleep(800 * (2 ** attempt) + Math.floor(Math.random() * 300));
+  }
+  return response;
+}
+
 const server = http.createServer(async (req, res) => {
   const origin = req.headers.origin || '';
   if (req.method === 'OPTIONS') {
@@ -77,18 +96,14 @@ const server = http.createServer(async (req, res) => {
     if (!/^gemini-[a-zA-Z0-9.-]+$/.test(model)) {
       return send(res, 400, { error: { message: 'Only Gemini models are allowed.' } }, origin);
     }
-    const response = await fetch('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
-      body: JSON.stringify({
-        model,
-        messages: input.messages,
-        temperature: 0,
-        max_tokens: 8192,
-        ...(input.response_format ? { response_format: input.response_format } : {})
-      }),
-      signal: AbortSignal.timeout(90_000)
-    });
+    const payload = {
+      model,
+      messages: input.messages,
+      temperature: 0,
+      max_tokens: 8192,
+      ...(input.response_format ? { response_format: input.response_format } : {})
+    };
+    const response = await requestGemini(payload);
     const text = await response.text();
     res.writeHead(response.status, {
       'Content-Type': 'application/json; charset=utf-8',
