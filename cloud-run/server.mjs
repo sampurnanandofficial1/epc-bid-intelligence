@@ -73,7 +73,7 @@ const server = http.createServer(async (req, res) => {
     if (!Array.isArray(input.messages) || !input.messages.length) {
       return send(res, 400, { error: { message: 'A messages array is required.' } }, origin);
     }
-    const model = String(input.model || 'gemini-2.5-flash');
+    const model = String(input.model || 'gemini-3.5-flash-lite');
     if (!/^gemini-[a-zA-Z0-9.-]+$/.test(model)) {
       return send(res, 400, { error: { message: 'Only Gemini models are allowed.' } }, origin);
     }
