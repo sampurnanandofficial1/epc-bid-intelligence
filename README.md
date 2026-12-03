@@ -8,7 +8,7 @@ Course-project prototype for a fictional Indian infrastructure contractor. The w
 - Routes decisions to human roles, records a local event log, creates a memo and exports CSV.
 
 ## AI, rules and people
-**AI reader:** PDF.js extracts page text. Google Gemini proposes values, page references and quotes. The default model is gemini-2.5-flash on Gemini's free tier. The app normalises values and checks quotes against source pages. AI never decides whether to bid.
+**AI reader:** PDF.js extracts page text. Google Gemini proposes values, page references and quotes. The default model is gemini-3.5-flash-lite on Gemini's free tier. The app normalises values and checks quotes against source pages. AI never decides whether to bid.
 
 **Rules:** `rules.js` applies qualification, contract-risk, spot-check and authority checks.
 
