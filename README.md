@@ -6,6 +6,7 @@ Course-project prototype for a fictional Indian infrastructure contractor. The w
 - Captures tender details and reads text-based tender PDFs.
 - Checks turnover, net worth, similar work, bid capacity and contract terms.
 - Routes decisions to human roles, records a local event log, creates a memo and exports CSV.
+- Supports a reason-recorded management override to approve a bid despite a failed automated qualification check; the original findings remain visible. Individual tender records can be deleted, with the deletion event retained in the local log.
 
 ## AI, rules and people
 **AI reader:** PDF.js extracts page text. Google Gemini proposes values, page references and quotes. The default model is gemini-3.5-flash-lite on Gemini's free tier. The app normalises values and checks quotes against source pages. AI never decides whether to bid.
