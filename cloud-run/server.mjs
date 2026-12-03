@@ -48,10 +48,11 @@ const server = http.createServer(async (req, res) => {
     return res.end();
   }
 
-  if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: { message: 'Origin not allowed.' } }, ALLOWED_ORIGIN);
+  // Public health probe: contains no secret or user data and is used by curl/Cloud Run checks.
   if (req.url === '/health' && req.method === 'GET') {
-    return send(res, 200, { ok: true, provider: 'Google Gemini', configured: Boolean(API_KEY) }, origin);
+    return send(res, 200, { ok: true, provider: 'Google Gemini', configured: Boolean(API_KEY) }, origin === ALLOWED_ORIGIN ? origin : ALLOWED_ORIGIN);
   }
+  if (origin !== ALLOWED_ORIGIN) return send(res, 403, { error: { message: 'Origin not allowed.' } }, ALLOWED_ORIGIN);
   if (req.url !== '/v1/chat/completions' || req.method !== 'POST') {
     return send(res, 404, { error: { message: 'Not found.' } }, origin);
   }
